@@ -1,6 +1,6 @@
 # 📡 Edge AI Wearable Health Monitor
 
-An **ESP32-S3 based wearable health monitoring system** that collects ECG, heart-rate/$\text{SpO}_2$ optical, precision temperature, and 6-axis motion data from multiple sensors. The collected data is processed on the edge, where embedded Random Forest AI models perform ECG rhythm, stress, and fusion classification. Results are streamed over **Bluetooth Low Energy (BLE)** at **20 Hz** to either the **FastAPI + React web dashboard** or the **standalone Android app** (direct BLE + local SQLite). A separate simulator is included for testing without the physical wearable.
+An **ESP32-S3 based wearable health monitoring system** that collects ECG, heart-rate/SpO₂ optical, precision temperature, and 6-axis motion data from multiple sensors. The collected data is processed on the edge, where embedded Random Forest AI models perform ECG rhythm, stress, and fusion classification. Results are streamed over **Bluetooth Low Energy (BLE)** at **20 Hz** to either the **FastAPI + React web dashboard** or the **standalone Android app** (direct BLE + local SQLite). A separate simulator is included for testing without the physical wearable.
 
 > **📱 Android App Available:** A standalone Kotlin / Jetpack Compose Android app is included in [`v2/interface/android_app/`](v2/interface/android_app/) — prebuilt APK ready to install at [`EdgeAI-Wearable-v1.2.apk`](v2/interface/android_app/apk/EdgeAI-Wearable-v1.2.apk) (connects directly to the ESP32-S3 over BLE, no laptop required).
 
@@ -169,7 +169,7 @@ v2/interface/android_app/
 
 **Features:**
 * Connects directly to `EdgeAI_Wearable` over BLE (auto-scan / connect)
-* Live ECG waveform, Heart Rate, $\text{SpO}_2$, HRV, temperature, motion, and on-device Edge AI results
+* Live ECG waveform, Heart Rate, SpO₂, HRV, temperature, motion, and on-device Edge AI results
 * Local SQLite history storage on the phone
 
 **Install Prebuilt APK:**
@@ -215,7 +215,7 @@ v2/firmware/edge_ai_firmware/edge_ai_firmware.ino
 | VCC    | 3.3V     |
 | GND    | GND      |
 
-## ❤️ MAX30102 — Heart Rate / $\text{SpO}_2$ Optical Sensor
+## ❤️ MAX30102 — Heart Rate / SpO₂ Optical Sensor
 
 | MAX30102 | ESP32-S3 |
 | -------- | -------- |
