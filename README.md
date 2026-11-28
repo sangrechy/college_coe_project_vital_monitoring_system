@@ -51,9 +51,10 @@ An **ESP32-S3 based wearable health monitoring system** that collects ECG, heart
 
 <div align="center">
 
-<img width="250" alt="Android App Demo 1" src="PASTE_ANDROID_DEMO_1_URL_HERE" />
-<img width="250" alt="Android App Demo 2" src="PASTE_ANDROID_DEMO_2_URL_HERE" />
-<img width="250" alt="Android App Demo 3" src="PASTE_ANDROID_DEMO_3_URL_HERE" />
+<img width="1080" height="2400" alt="android_demo_1" src="https://github.com/user-attachments/assets/dd07e658-aa29-4c2e-83e1-f37ddd57a302" />
+<img width="1080" height="2400" alt="android_demo_2" src="https://github.com/user-attachments/assets/e6407c3d-cfec-441d-9644-a753434ad98d" />
+<img width="1080" height="2400" alt="android_demo_3" src="https://github.com/user-attachments/assets/0d067d9a-ea1c-40b9-9e7d-800a05a4fe7e" />
+
 
 </div>
 
