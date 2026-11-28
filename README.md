@@ -1,6 +1,6 @@
 # 📡 Edge AI Wearable Health Monitor
 
-An **ESP32-S3 based wearable health monitoring system** that collects ECG, heart-rate/optical, temperature, and motion data from multiple sensors. The collected data is processed on the edge, where AI models perform ECG and stress-related classification. The results are transmitted through **Bluetooth Low Energy (BLE)** to a FastAPI backend and displayed on a web dashboard. A separate simulator is included for testing the software without the physical wearable.
+An **ESP32-S3 based wearable health monitoring system** that collects ECG, heart-rate/optical, temperature, and motion data from multiple sensors. The collected data is processed on the edge, where AI models perform ECG and stress-related classification. The results are transmitted through **Bluetooth Low Energy (BLE)** to either a FastAPI backend + web dashboard or a **standalone Android app** (direct BLE + local SQLite). A separate simulator is included for testing the software without the physical wearable.
 
 ---
 
@@ -55,12 +55,17 @@ COE_SEM_4_VITAL_MOINTER_SYSTEM/
 ├── v2/
 │   │
 │   ├── interface/
-│   │   └── backend/
-│   │       ├── main.py
-│   │       ├── ble_client.py
-│   │       ├── database.py
-│   │       ├── models.py
-│   │       └── websocket_manager.py
+│   │   ├── backend/
+│   │   │   ├── main.py
+│   │   │   ├── ble_client.py
+│   │   │   ├── database.py
+│   │   │   ├── models.py
+│   │   │   └── websocket_manager.py
+│   │   ├── frontend/
+│   │   └── android_app/
+│   │       ├── app/
+│   │       └── apk/
+│   │           └── EdgeAI-Wearable-v1.2.apk
 │   │
 │   ├── firmware/
 │   │   └── edge_ai_firmware/
@@ -149,6 +154,38 @@ Open:
 
 ```text
 http://localhost:3000
+```
+
+---
+
+# 📱 Android App
+
+A standalone **Kotlin / Jetpack Compose** Android companion app is included for monitoring directly from a phone **without needing a laptop or backend server**.
+
+**Location:**
+
+```text
+v2/interface/android_app/
+```
+
+**Features:**
+* Connects directly to `EdgeAI_Wearable` over BLE (auto-scan / connect)
+* Live ECG waveform, Heart Rate, $\text{SpO}_2$, HRV, temperature, motion, and on-device Edge AI results
+* Local SQLite history storage on the phone
+
+**Install Prebuilt APK:**
+
+Install the latest APK directly on an Android device:
+
+```text
+v2/interface/android_app/apk/EdgeAI-Wearable-v1.2.apk
+```
+
+**Build from Source (Optional):**
+
+```bash
+cd v2/interface/android_app
+./gradlew assembleDebug
 ```
 
 ---
