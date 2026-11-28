@@ -2,7 +2,7 @@
 
 An **ESP32-S3 based wearable health monitoring system** that collects ECG, heart-rate/SpO₂ optical, precision temperature, and 6-axis motion data from multiple sensors. The collected data is processed on the edge, where embedded Random Forest AI models perform ECG rhythm, stress, and fusion classification. Results are streamed over **Bluetooth Low Energy (BLE)** at **20 Hz** to either the **FastAPI + React web dashboard** or the **standalone Android app** (direct BLE + local SQLite). A separate simulator is included for testing without the physical wearable.
 
-> **📱 Android App Available:** A standalone Kotlin / Jetpack Compose Android app is included in [`v2/interface/android_app/`](v2/interface/android_app/) — prebuilt APK ready to install at [`EdgeAI-Wearable-v1.2.apk`](v2/interface/android_app/apk/EdgeAI-Wearable-v1.2.apk) (connects directly to the ESP32-S3 over BLE, no laptop required).
+> **📱 Android App Available:** A standalone Kotlin / Jetpack Compose Android app is included in [`system/interface/android_app/`](system/interface/android_app/) — prebuilt APK ready to install at [`EdgeAI-Wearable-v1.2.apk`](system/interface/android_app/apk/EdgeAI-Wearable-v1.2.apk) (connects directly to the ESP32-S3 over BLE, no laptop required).
 
 ---
 
@@ -55,7 +55,7 @@ college_coe_project_vital_monitoring_system/
 ├── start.sh                        # One-command launcher for backend + React dashboard
 ├── dataset/                        # Training datasets
 ├── docs/                           # Project documentation
-├── v2/
+├── system/
 │   │
 │   ├── interface/
 │   │   ├── backend/                # FastAPI + Bleak BLE + SQLite + WebSocket
@@ -98,10 +98,11 @@ college_coe_project_vital_monitoring_system/
 │   │   └── demo_server/
 │   │       └── server.py
 │   │
-│   ├── ml/                         # ML training & model export scripts
-│   ├── src/
-│   ├── exports/
-│   └── tests/
+│   └── ml/                         # ML training & C model export scripts
+│       ├── ecg/
+│       ├── stress/
+│       ├── fusion/
+│       └── exports/
 │
 └── README.md
 ```
@@ -134,7 +135,7 @@ Press `Ctrl+C` to stop both cleanly.
 **Terminal 1 — Backend:**
 
 ```bash
-cd v2/interface/backend
+cd system/interface/backend
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -144,7 +145,7 @@ python3 main.py
 **Terminal 2 — Frontend:**
 
 ```bash
-cd v2/interface/frontend
+cd system/interface/frontend
 npm install
 npm start
 ```
@@ -164,7 +165,7 @@ A standalone **Kotlin / Jetpack Compose** Android companion app is included for 
 **Location:**
 
 ```text
-v2/interface/android_app/
+system/interface/android_app/
 ```
 
 **Features:**
@@ -177,13 +178,13 @@ v2/interface/android_app/
 Install the latest APK directly on an Android device:
 
 ```text
-v2/interface/android_app/apk/EdgeAI-Wearable-v1.2.apk
+system/interface/android_app/apk/EdgeAI-Wearable-v1.2.apk
 ```
 
 **Build from Source (Optional):**
 
 ```bash
-cd v2/interface/android_app
+cd system/interface/android_app
 ./gradlew assembleDebug
 ```
 
@@ -194,7 +195,7 @@ cd v2/interface/android_app
 The ESP32-S3 firmware is located at:
 
 ```text
-v2/firmware/edge_ai_firmware/edge_ai_firmware.ino
+system/firmware/edge_ai_firmware/edge_ai_firmware.ino
 ```
 
 * Open in **Arduino IDE** (or compile via `arduino-cli` with **ESP32-S3**, partition scheme **`huge_app`**, and **`USB CDC On Boot: Enabled`**).
@@ -273,7 +274,7 @@ All I2C sensors share `SDA → GPIO 8` and `SCL → GPIO 9`.
 | **Current Device Address** | `44:B1:76:CE:D9:ED` |
 | **Telemetry Rate** | `20 Hz` (every 50 ms, MTU 512) |
 
-To change the target BLE MAC address for the laptop backend, edit `v2/interface/backend/ble_client.py`:
+To change the target BLE MAC address for the laptop backend, edit `system/interface/backend/ble_client.py`:
 
 ```python
 DEVICE_NAME = "EdgeAI_Wearable"
@@ -289,12 +290,12 @@ CHARACTERISTIC_UUID = "12345678-1234-1234-1234-123456789002"
 
 The simulator allows testing the dashboard **without the ESP32-S3 hardware**.
 
-**Location:** `v2/demo/edgeai_simulator/`
+**Location:** `system/demo/edgeai_simulator/`
 
 ### Install & Run
 
 ```bash
-cd v2/demo/edgeai_simulator
+cd system/demo/edgeai_simulator
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
@@ -304,7 +305,7 @@ python main.py
 Then start the frontend in another terminal:
 
 ```bash
-cd v2/interface/frontend
+cd system/interface/frontend
 npm install
 npm start
 ```
@@ -334,7 +335,7 @@ Simulator → FastAPI → WebSocket → React Dashboard
 
 ### Backend not starting
 ```bash
-cd v2/interface/backend
+cd system/interface/backend
 source venv/bin/activate
 python3 main.py
 ```
@@ -344,7 +345,7 @@ Check that:
 * ESP32-S3 is powered on
 * Bluetooth is enabled on your laptop/phone
 * `EdgeAI_Wearable` is advertising
-* `DEVICE_ADDRESS` in `v2/interface/backend/ble_client.py` matches your ESP32-S3
+* `DEVICE_ADDRESS` in `system/interface/backend/ble_client.py` matches your ESP32-S3
 
 ### Dashboard shows no data
 Make sure both services are running (`./start.sh`):
@@ -352,4 +353,4 @@ Make sure both services are running (`./start.sh`):
 Backend  → http://localhost:8000
 Frontend → http://localhost:3000
 ```
-If the ESP32-S3 is unavailable, run the simulator in `v2/demo/edgeai_simulator/`.
+If the ESP32-S3 is unavailable, run the simulator in `system/demo/edgeai_simulator/`.

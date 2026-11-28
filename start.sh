@@ -2,8 +2,8 @@
 set -e
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-BACKEND_DIR="$ROOT_DIR/v2/interface/backend"
-FRONTEND_DIR="$ROOT_DIR/v2/interface/frontend"
+BACKEND_DIR="$ROOT_DIR/system/interface/backend"
+FRONTEND_DIR="$ROOT_DIR/system/interface/frontend"
 
 # Ensure Node/npm is on PATH (includes local devtools fallback)
 if ! command -v npm >/dev/null 2>&1; then

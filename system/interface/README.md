@@ -97,7 +97,7 @@ cd android_app
 ## Project Structure
 
 ```text
-v2/interface/
+system/interface/
 ├── backend/
 │   ├── main.py               ← FastAPI app, REST endpoints, WebSocket
 │   ├── ble_client.py         ← Bleak BLE client with auto-reconnect
