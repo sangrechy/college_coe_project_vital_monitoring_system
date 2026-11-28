@@ -2,6 +2,8 @@
 
 An **ESP32-S3 based wearable health monitoring system** that collects ECG, heart-rate/optical, temperature, and motion data from multiple sensors. The collected data is processed on the edge, where AI models perform ECG and stress-related classification. The results are transmitted through **Bluetooth Low Energy (BLE)** to either a FastAPI backend + web dashboard or a **standalone Android app** (direct BLE + local SQLite). A separate simulator is included for testing the software without the physical wearable.
 
+> **📱 Android App Available:** A standalone Kotlin / Jetpack Compose Android app is included in [`v2/interface/android_app/`](v2/interface/android_app/) — prebuilt APK ready to install at [`EdgeAI-Wearable-v1.2.apk`](v2/interface/android_app/apk/EdgeAI-Wearable-v1.2.apk) (connects directly to the ESP32-S3 over BLE, no laptop required).
+
 ---
 
 # 📸 Project Images

@@ -1,6 +1,7 @@
 # Edge AI Wearable Health Monitor
 
-Full-stack laptop dashboard for the ESP32-S3 Edge AI Wearable Patch.
+Full-stack laptop dashboard **and standalone Android app** (`android_app/`) for the ESP32-S3 Edge AI Wearable Patch.
+> For mobile-only use (direct BLE + local SQLite, no laptop required), install [`android_app/apk/EdgeAI-Wearable-v1.2.apk`](android_app/apk/EdgeAI-Wearable-v1.2.apk).
 
 ## Architecture
 
