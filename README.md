@@ -27,6 +27,8 @@ An **ESP32-S3 based wearable health monitoring system** that collects ECG, heart
 
 # 🎥 Demo
 
+### 🌐 Web Dashboard
+
 <div align="center">
 
 <img width="800" alt="Dashboard Demo 1" src="https://github.com/user-attachments/assets/4666d9b0-704f-4773-9263-22572835c88e" />
@@ -42,6 +44,16 @@ An **ESP32-S3 based wearable health monitoring system** that collects ECG, heart
 <br><br>
 
 <img width="800" alt="Dashboard Demo 4" src="https://github.com/user-attachments/assets/85bcf956-f952-42e1-9c0f-5279ae5bf862" />
+
+</div>
+
+### 📱 Android App
+
+<div align="center">
+
+<img width="250" alt="Android App Demo 1" src="PASTE_ANDROID_DEMO_1_URL_HERE" />
+<img width="250" alt="Android App Demo 2" src="PASTE_ANDROID_DEMO_2_URL_HERE" />
+<img width="250" alt="Android App Demo 3" src="PASTE_ANDROID_DEMO_3_URL_HERE" />
 
 </div>
 
